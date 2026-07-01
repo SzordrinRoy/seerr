@@ -1,0 +1,14 @@
+services:
+    seerr:
+       image: seerr/seerr:latest
+       container_name: ${CONTAINER_NAME}
+       network_mode: bridge
+       cpu_shares: 1536
+       init: true
+       environment:
+            - TZ=America/Chicago
+       ports:
+            - 5055:5055
+       volumes:
+            - ${CONFIG_PATH}/${CONTAINER_NAME}:/app/config
+       restart: unless-stopped
